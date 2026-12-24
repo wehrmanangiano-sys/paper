@@ -450,7 +450,7 @@ function openD(r){
   $('dM').innerHTML=meta(r);$('dT').textContent=r.title;$('dZ').textContent=r.title_zh||'';
   const fig=r.fig?`<figure><img src="${esc(r.fig)}" alt="${esc(r.figsrc||'')}"><figcaption>${esc(r.figsrc||'')}${r.figcap?'：'+esc(r.figcap):''}</figcaption></figure>`:'';
   const sec=(h,t)=>`<div class="sec"><h3>${h}</h3><p>${esc(t)}</p></div>`;
-  const A=(r.tldr?sec('一句话结论',r.tldr):'')+(r.rel?sec('相关度',r.rel+(r.rel_why?'：'+r.rel_why:'')):'')+sec('中文摘要',r.summary||'');
+  const A=(r.tldr?sec('一句话结论（论文结果'+(r.checked?'，核对依据：'+r.checked:'')+'）',r.tldr):'')+(r.rel?sec('相关度（我们的判断）',r.rel+(r.rel_why?'：'+r.rel_why:'')):'')+sec('中文摘要',r.summary||'');
   const S=[['创新点',r.innov],['对我们的借鉴（我们的判断）',r.borrow]].filter(x=>x[1]).map(([h,t])=>sec(h,t)).join('');
   const au=(r.authors||[]).length?sec('作者',r.authors.join(', ')):'';
   const nt=(M[mk(r.id)]||{}).note;
@@ -592,8 +592,8 @@ function card(r,i){
   // 标题以外、操作按钮以外的内容都收进折叠区，看板以后新增的段落也会自动收进去
   [...a.children].forEach(e=>{if(!e.matches('.meta,.ttl,.zh,.act'))d.append(e)});
   const p=(c,h,x)=>{const e=document.createElement('p'),b=document.createElement('b');e.className=c;b.textContent=h;e.append(b,x);return e};
-  act.before(p('tl1','一句话结论',r.tldr));
-  if(r.rel_why)act.before(p('rw','理由：',r.rel_why));
+  act.before(p('tl1','一句话结论'+(r.checked?`（核对依据：${r.checked}）`:''),r.tldr));
+  if(r.rel_why)act.before(p('rw','理由（我们的判断）：',r.rel_why));
   act.before(d);
   return a.outerHTML;
 }
@@ -603,7 +603,7 @@ $('dx').addEventListener('click',()=>$('dlg').close());
 const tt=$('toTop'),ttU=()=>tt.classList.toggle('show',scrollY>600);addEventListener('scroll',ttU,{passive:true});ttU();
 tt.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('top').focus({preventScroll:true})});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
-addEventListener('claude:export',e=>e.detail.setRows('#list',rows().map(r=>{const m=M[mk(r.id)]||{};return {推送日期:r.batch,发表:r.pub,标题:r.title,中文标题:r.title_zh||'',作者:(r.authors||[]).join(', '),核心团队:(r.core||[]).join('、'),链接:r.url,会刊:r.venue,等级:r.level,领域:r.domain,相关度:r.rel||'',相关度理由:r.rel_why||'',一句话结论:r.tldr||'',仅读摘要:r.abs_only?'是':'',子方向:(r.tags||[]).map(t=>t+' '+TAGS[t]).join('、'),摘要:r.summary,创新点:r.innov,借鉴:r.borrow,阅读状态:ST[m.status]||'',重点:m.star?'是':'',批注:m.note||'',结构图:r.figsrc||''}})));
+addEventListener('claude:export',e=>e.detail.setRows('#list',rows().map(r=>{const m=M[mk(r.id)]||{};return {推送日期:r.batch,发表:r.pub,标题:r.title,中文标题:r.title_zh||'',作者:(r.authors||[]).join(', '),核心团队:(r.core||[]).join('、'),链接:r.url,会刊:r.venue,等级:r.level,领域:r.domain,相关度:r.rel||'',相关度理由:r.rel_why||'',一句话结论:r.tldr||'',核对依据:r.checked||'',仅读摘要:r.abs_only?'是':'',子方向:(r.tags||[]).map(t=>t+' '+TAGS[t]).join('、'),摘要:r.summary,创新点:r.innov,借鉴:r.borrow,阅读状态:ST[m.status]||'',重点:m.star?'是':'',批注:m.note||'',结构图:r.figsrc||''}})));
 const J=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 Promise.all([J('papers.json'),J('weekly.json').catch(()=>[]),J('core_authors.json').catch(()=>[]),J('classics.json').catch(()=>null),J('compare.json').catch(()=>null)]).then(([p,w,t,c,cp])=>{data=p;if(cp&&Array.isArray(cp.rows))compare=cp;if(c&&Array.isArray(c.papers))classics=c;weekly=Array.isArray(w)?w:[];teams=Array.isArray(t)?t:[];init();initDb()}).catch(()=>{$('list').innerHTML='<p class="empty">论文数据加载失败，请刷新重试。</p>'});
 }
