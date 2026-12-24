@@ -171,13 +171,14 @@ nav ul a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset
 footer .w{padding-top:28px;padding-bottom:32px;display:grid;gap:8px}
 footer b{color:#fff}
 
-/* 公开版：手机宽度 */
+/* 公开版：筛选栏一律随页面滚动。手机开「电脑版网站」或横屏时宽度超过 600px，不能只靠宽度判断 */
+.bar{position:static}
+/* 手机宽度 */
 .beian{display:flex;flex-wrap:wrap;gap:4px 20px;border-top:1px solid rgba(255,255,255,.16);padding-top:12px;font-size:14px}
 .beian a{display:inline-flex;align-items:center;gap:6px}
 .beian img{width:18px;height:auto}
 @media(max-width:600px){
 body{font-size:17px}
-.bar{position:static}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #q{grid-column:1/-1}
 .row select,.row .btn{width:100%}
