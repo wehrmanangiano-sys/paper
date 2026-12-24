@@ -451,7 +451,7 @@ function openD(r){
   const fig=r.fig?`<figure><img src="${esc(r.fig)}" alt="${esc(r.figsrc||'')}"><figcaption>${esc(r.figsrc||'')}${r.figcap?'：'+esc(r.figcap):''}</figcaption></figure>`:'';
   const sec=(h,t)=>`<div class="sec"><h3>${h}</h3><p>${esc(t)}</p></div>`;
   const A=(r.tldr?sec('一句话结论',r.tldr):'')+(r.rel?sec('相关度',r.rel+(r.rel_why?'：'+r.rel_why:'')):'')+sec('中文摘要',r.summary||'');
-  const S=[['创新点',r.innov],['对我们的借鉴',r.borrow]].filter(x=>x[1]).map(([h,t])=>sec(h,t)).join('');
+  const S=[['创新点',r.innov],['对我们的借鉴（我们的判断）',r.borrow]].filter(x=>x[1]).map(([h,t])=>sec(h,t)).join('');
   const au=(r.authors||[]).length?sec('作者',r.authors.join(', ')):'';
   const nt=(M[mk(r.id)]||{}).note;
   $('dB').innerHTML=`<p class="sub" style="margin:0 0 14px">${esc(r.domain)} · ${esc(r.venue)}${r.note?' · '+esc(r.note):''} · 发表 ${esc(r.pub)}${r.org?' · '+esc(r.org):''} · ${r.theme?'收录于近五年文献':'推送于 '+esc(md(r.batch))}</p>${A}${fig}${S}${au}${nt?sec('我的批注',nt):''}<p class="links"><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">阅读原文 →</a></p>`;
